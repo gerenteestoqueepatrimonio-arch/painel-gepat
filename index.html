@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Instalar o Painel GEPAT</title>
+<link rel="manifest" href="app.webmanifest"><link rel="icon" href="icone-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="theme-color" content="#4a1c17">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#4a1c17;font:17px/1.5 system-ui,sans-serif;color:#1f1714}
+main{background:#fff;border-radius:18px;padding:26px;width:min(440px,100%);display:grid;gap:14px;justify-items:center;text-align:center}
+img{width:96px;border-radius:22px}h1{font-size:26px;line-height:1.15;margin:0}p{margin:0}button{width:100%;min-height:52px;border:0;border-radius:12px;background:#4a1c17;color:#fff;font:600 17px system-ui,sans-serif;cursor:pointer}[hidden]{display:none}a{color:#4a1c17}</style></head>
+<body><main><img src="icone-192.png" alt=""><h1>Painel GEPAT</h1>
+<button id="b" type="button" hidden>Instalar</button>
+<p id="t">Abra os três pontinhos do Chrome, toque em <b>Adicionar à tela inicial</b> e depois em <b>Instalar</b>.</p>
+<a href="abrir.html">Abrir sem instalar</a></main>
+<script>
+const b=document.getElementById('b'),t=document.getElementById('t');let p;
+if(/iphone|ipad|ipod/i.test(navigator.userAgent))t.innerHTML='No Safari, toque em <b>Compartilhar</b> e depois em <b>Adicionar à Tela de Início</b>.';
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();p=e;b.hidden=false;t.textContent='Entre com o mesmo nome e a mesma senha do painel.'});
+b.addEventListener('click',async()=>{if(!p)return;p.prompt();const r=await p.userChoice;p=null;b.hidden=true;t.textContent=r.outcome==='accepted'?'Pronto. O ícone vai aparecer no aparelho.':'Instalação cancelada. Atualize a página para tentar de novo.'});
+</script></body></html>
